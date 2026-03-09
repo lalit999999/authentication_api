@@ -1,0 +1,22 @@
+curl -i -X POST http://localhost:5000/api/v1/users/register -H "Content-Type: application/json" -d '{"fullname":"Kalpesh User","email":"kalpesh_retry_20260309@example.com","username":"kalpesh_retry_20260309","password":"kalpesh123"}'
+
+
+curl -i -X POST http://localhost:5000/api/v1/users/login \
+  -H "Content-Type: application/json" \
+  -c cookies.txt \
+  -d '{
+    "email":"kalpesh_retry_20260309@example.com",
+    "password":"kalpesh123"
+  }'
+
+
+curl -i -X POST http://localhost:5000/api/v1/users/logout \
+  -b cookies.txt
+
+Install MySQL driver (mysql2/promise)
+Create DB connection pool for MariaDB
+Rewrite User model with SQL schema
+Update controllers with SQL queries
+Update .env for MariaDB
+
+npm install mysql2 {what is bcryptjs} jsonwebtoken --save
